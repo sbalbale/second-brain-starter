@@ -15,6 +15,8 @@ echo "=== Second Brain Onboarding ===" >&2
 
 # 1. Create directory structure
 echo "Creating directory structure..." >&2
+mkdir -p "$VAULT_ROOT/raw/inbox"
+mkdir -p "$VAULT_ROOT/raw/research"
 mkdir -p "$VAULT_ROOT/raw/assets"
 mkdir -p "$VAULT_ROOT/wiki/sources"
 mkdir -p "$VAULT_ROOT/wiki/entities"
@@ -77,6 +79,38 @@ else
   echo "wiki/log.md already exists, skipping" >&2
 fi
 
+# 3b. Seed Obsidian graph config — restrict the graph to wiki/ pages only
+if [ ! -f "$VAULT_ROOT/.obsidian/graph.json" ]; then
+  mkdir -p "$VAULT_ROOT/.obsidian"
+  cat > "$VAULT_ROOT/.obsidian/graph.json" << 'EOF'
+{
+  "collapse-filter": true,
+  "search": "path:/^wiki\\//",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": true,
+  "showOrphans": true,
+  "collapse-color-groups": true,
+  "colorGroups": [],
+  "collapse-display": true,
+  "showArrow": false,
+  "textFadeMultiplier": 0,
+  "nodeSizeMultiplier": 1,
+  "lineSizeMultiplier": 1,
+  "collapse-forces": true,
+  "centerStrength": 0.518713248970312,
+  "repelStrength": 10,
+  "linkStrength": 1,
+  "linkDistance": 250,
+  "scale": 1,
+  "close": true
+}
+EOF
+  echo "Created .obsidian/graph.json (graph scoped to wiki/)" >&2
+else
+  echo ".obsidian/graph.json already exists, skipping" >&2
+fi
+
 # 4. Check tooling
 echo "" >&2
 echo "Checking tooling..." >&2
@@ -119,6 +153,8 @@ cat << JSONEOF
   "vault_root": "$VAULT_ABS",
   "directories": [
     "raw/",
+    "raw/inbox/",
+    "raw/research/",
     "raw/assets/",
     "wiki/",
     "wiki/sources/",
@@ -137,7 +173,8 @@ cat << JSONEOF
     "templates/Entity.md",
     "templates/Concept.md",
     "templates/MOC.md",
-    "templates/Daily Note.md"
+    "templates/Daily Note.md",
+    ".obsidian/graph.json"
   ],
   "tools": $TOOLS_JSON
 }

@@ -45,9 +45,10 @@ working wherever the repo is cloned (Unix/macOS).
 
 1. Clone this repo and open it in your agent of choice (Claude Code, Codex, Cursor, Gemini CLI).
 2. Run `/second-brain` and answer the wizard (vault name, location, domain, agents, tooling).
-   The onboarding script creates `raw/`, `wiki/` (with `sources/`, `entities/`, `concepts/`,
-   `synthesis/`, `mocs/`, `daily-notes/`), `templates/` (with the 5 note templates), and
-   `output/`, then generates the agent config from `wiki-schema.md`.
+   The onboarding script creates `raw/` (with `inbox/`, `research/`, `assets/`), `wiki/` (with
+   `sources/`, `entities/`, `concepts/`, `synthesis/`, `mocs/`, `daily-notes/`), `templates/`
+   (with the 5 note templates), and `output/`, then generates the agent config from `wiki-schema.md`.
+   It also seeds `.obsidian/graph.json` so the graph view shows only `wiki/` pages.
 3. In Obsidian, point the **Templates** plugin at the vault's `templates/` folder.
 4. Clip a web article (or drop a file) into `raw/`, then run `/second-brain-ingest`.
 

@@ -83,7 +83,7 @@ Run the onboarding script, passing the full vault path:
 bash <skill-directory>/scripts/onboarding.sh <vault-path>
 ```
 
-This creates all directories (including `wiki/mocs/`, `wiki/daily-notes/`, and `templates/`), the initial `wiki/index.md` and `wiki/log.md` files, and installs the five note templates (`Source.md`, `Entity.md`, `Concept.md`, `MOC.md`, `Daily Note.md`) into `templates/`. Existing files are never clobbered.
+This creates all directories (`raw/{inbox,research,assets}`, `wiki/{sources,entities,concepts,synthesis,mocs,daily-notes}`, `templates/`, `output/`), the initial `wiki/index.md` and `wiki/log.md` files, installs the five note templates (`Source.md`, `Entity.md`, `Concept.md`, `MOC.md`, `Daily Note.md`) into `templates/`, and seeds `.obsidian/graph.json` so the graph view shows only `wiki/` pages. Existing files are never clobbered.
 
 Remind the user to point Obsidian's Templates plugin at the `templates/` folder so the templates are available when creating notes.
 
