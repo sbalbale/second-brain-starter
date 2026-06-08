@@ -1,0 +1,18 @@
+# Obsidian workspace state (not the vault content)
+.obsidian/workspace*
+.obsidian/cache
+.trash/
+
+# qmd local search index (rebuildable)
+.qmd/
+
+# Generated artifacts
+output/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+
+# Node (if any tooling is installed locally)
+node_modules/
